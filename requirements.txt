@@ -1,0 +1,8 @@
+sagemaker
+boto3
+huggingface_hub
+datasets
+pandas
+scikit-learn
+python-dotenv
+wandb
