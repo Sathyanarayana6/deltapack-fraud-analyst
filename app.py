@@ -6,6 +6,13 @@ import json
 import streamlit as st
 import boto3
 
+# Load AWS credentials from Streamlit secrets (for cloud deployment)
+import os
+if hasattr(st, "secrets"):
+    for key in ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_DEFAULT_REGION"]:
+        if key in st.secrets:
+            os.environ[key] = st.secrets[key]
+
 # -- config ----------------------------------------------------------------
 MODEL_ARN = "arn:aws:bedrock:us-east-1:079032834335:imported-model/uowykdcsvghq"
 REGION = "us-east-1"
