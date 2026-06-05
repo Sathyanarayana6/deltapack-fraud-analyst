@@ -5,6 +5,8 @@ DeltaPack Fraud Analyst — Transaction Analysis Dashboard
 import json
 import streamlit as st
 import boto3
+import time
+
 
 # Load AWS credentials from Streamlit secrets (for cloud deployment)
 import os
@@ -219,6 +221,8 @@ def get_client():
     return boto3.client("bedrock-runtime", region_name=REGION)
 
 
+import time
+
 def call_model(prompt_text):
     client = get_client()
     body = {
@@ -229,14 +233,21 @@ def call_model(prompt_text):
         "max_tokens": 256,
         "temperature": 0,
     }
-    resp = client.invoke_model(
-        modelId=MODEL_ARN,
-        body=json.dumps(body),
-        contentType="application/json",
-        accept="application/json",
-    )
-    result = json.loads(resp["body"].read())
-    return result["choices"][0]["message"]["content"]
+    for attempt in range(4):
+        try:
+            resp = client.invoke_model(
+                modelId=MODEL_ARN,
+                body=json.dumps(body),
+                contentType="application/json",
+                accept="application/json",
+            )
+            result = json.loads(resp["body"].read())
+            return result["choices"][0]["message"]["content"]
+        except Exception as e:
+            if "ModelNotReady" in str(e) and attempt < 3:
+                time.sleep(50)
+            else:
+                raise
 
 
 # -- layout: two columns --------------------------------------------------
