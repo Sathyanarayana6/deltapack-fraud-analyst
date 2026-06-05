@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # DeltaPack Fraud Analyst
 
 A QLoRA fine-tuned LLM that analyzes card transactions and produces structured fraud verdicts — deployed as a serverless API on Amazon Bedrock.
@@ -192,3 +193,4 @@ Total AWS spend for the full pipeline (training, evaluation, merge, serving): un
 - GitHub: [Sathyanarayana6](https://github.com/Sathyanarayana6)
 - LinkedIn: [sathyanarayana-balla](https://linkedin.com/in/sathyanarayana-balla-3888721b7)
 - Email: sathyanarayanaballa642@gmail.com
+=======
